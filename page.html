@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="index.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branch network planner • Brian Otim</title>
+
+  <header>
+    <div>
+      <span> <b class="logo">ICC</b>Infrastructure Control Centre</span>
+      <span>Brian Otim</span>
+    </div>
+  </header>
+
+  <main>
+    <small>NETWORK ENGINEERING &nbsp; / &nbsp; INTERACTIVE CASE STUDY</small>
+    <h1>Branch network planner</h1>
+    <p>
+      Can four LANs share one /24? Change the device counts to see how much
+      space each LAN needs.
+    </p>
+
+    <section>
+      <article>
+        <div class="row">
+          <h2>Device counts</h2>
+          <button id="reset">Reset</button>
+        </div>
+
+        <form id="inputs"></form>
+        <button id="stress">Try an overcapacity case</button>
+      </article>
+
+      <article>
+        <div class="row">
+          <h2>Address allocation</h2>
+          <code>192.0.2.0/24</code>
+        </div>
+
+        <div aria-live="polite">
+          <div id="error" hidden></div>
+          <div id="result">
+            <div id="bar" aria-hidden="true"></div>
+            <div class="row" id="summary"></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>LAN</th>
+                  <th>Subnet</th>
+                  <th>Usable range</th>
+                  <th>Spare hosts</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+    <aside>
+      <p>Any Additional Information goes here.</p>
+    </aside>
+    <footer>
+      <p>Footer Goes Here</p>
+    </footer>
+  </main>
+</html>
