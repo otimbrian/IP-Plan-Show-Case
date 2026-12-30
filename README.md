@@ -36,7 +36,7 @@ With Node.js 22 or newer, run the following from the repository root.
 node --test planner.test.js
 ```
 
-The [tests](planner.test.js) include all 64,516 ordered pairs of demands from 1 to 254. They compare the formula against an independent lookup table and check alignment, capacity and overflow. 
+The [tests](planner.test.js) include all 64,516 ordered pairs of demands from 1 to 254. They compare the formula against an independent lookup table and check alignment, capacity and overflow. A [GitHub Actions workflow](.github/workflows/test.yml) runs the suite on pushes and pull requests.
 
 ## How this relates to ICC
 
