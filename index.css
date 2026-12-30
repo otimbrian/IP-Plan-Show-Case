@@ -215,7 +215,8 @@ aside {
 footer {
     font-size: 13px;
     color: #506676;
-    margin-top: 18px
+    margin-top: 18px;
+    text-align: center;
 }
 
 @media(max-width:850px) {
