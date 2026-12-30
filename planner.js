@@ -3,7 +3,7 @@
 function planOutIPAssignment(requests) {
     if (!Array.isArray(requests) || !requests.length) throw new TypeError('Add at least one LAN.')
 
-    console.log(requests)
+    // console.log(requests)
 
     const names = new Set()
 
@@ -57,3 +57,5 @@ function planOutIPAssignment(requests) {
 
     return { allocations, free: 256 - used }
 }
+
+if (typeof module !== 'undefined') module.exports = { planOutIPAssignment }
