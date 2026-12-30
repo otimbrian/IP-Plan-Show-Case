@@ -4,7 +4,7 @@
 
 A warehouse needs Wi-Fi for 90 devices, a guest network for 40, an office LAN for 24 and a camera network for 10. Can they share one IPv4 /24? **Yes, with 16 addresses left over.** Adding just seven devices to the office changes the answer.
 
-![Allocation of a 256-address block into four LANs of 128, 64, 32 and 16 addresses, leaving 16 free](assets/allocat   ion.svg)
+![Allocation of a 256-address block into four LANs of 128, 64, 32 and 16 addresses, leaving 16 free](assets/allocation.svg)
 
 ## Try it in a minute
 
