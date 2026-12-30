@@ -64,4 +64,111 @@
       <p>Footer Goes Here</p>
     </footer>
   </main>
+
+  <!-- Script to handle the reactivity of the page. -->
+  <script>
+    // Function used to select html elements and attributes.
+    function selectElements(selector) {
+      return document.querySelector(selector)
+    }
+
+    // Each demacation of the network with their color coding.
+    const names = ['Warehouse', 'Guest Wi-Fi', 'Office', 'Cameras']
+    const colours = ['#098375', '#3267c7', '#e3992f', '#9856b3']
+
+    function getNetworkDemacationColour(i) {
+      return '<i style="background:' + colours[i] + '"></i>'
+    }
+    selectElements('#inputs').innerHTML = names
+      .map(function (name, i) {
+        return (
+          '<label><span>' +
+          getNetworkDemacationColour(i) +
+          name +
+          '</span><input type="number" required min="1" max="254"></label>'
+        )
+      })
+      .join('')
+
+    //Get all inputs.
+    const fields = [...document.querySelectorAll('input')]
+
+    // Update values.
+    function updateValues() {
+      // Get request values and map them with
+      // name and number of host required
+      const requests = fields.map(function (field, index) {
+        return {
+          name: names[index],
+          numberOfHosts: field.valueAsNumber
+        }
+      })
+
+      let data
+      try {
+        data = planOutIPAssignment(requests)
+      } catch (e) {
+        // Put the notification out
+        selectElements('#result').hidden = true
+        selectElements('#error').hidden = false
+        selectElements('#error').textContent = e.message
+        return
+      }
+
+      //   No error, show the results.
+      selectElements('#result').hidden = false
+      selectElements('#error').hidden = true
+      const { allocations, free } = data
+
+      selectElements('#bar').innerHTML = allocations
+        .map(function (b) {
+          return (
+            '<span style="width:' +
+            (100 * b.size) / 256 +
+            '%;background:' +
+            colours[names.indexOf(b.name)] +
+            '"></span>'
+          )
+        })
+        .join('')
+
+      selectElements('#summary').innerHTML =
+        '<span>' +
+        (256 - free) +
+        ' of 256 addresses assigned</span><strong>' +
+        free +
+        ' free</strong>'
+
+      selectElements('tbody').innerHTML = allocations
+        .map(function (element) {
+          return (
+            '<tr><td>' +
+            getNetworkDemacationColour(names.indexOf(element.name)) +
+            element.name +
+            '</td><td>192.0.2.' +
+            element.start +
+            '/' +
+            element.prefix +
+            '</td><td>.' +
+            (element.start + 1) +
+            ' – .' +
+            (element.end - 1) +
+            '</td><td>' +
+            (element.size - 2 - element.hosts) +
+            '</td></tr>'
+          )
+        })
+        .join('')
+    }
+
+    function setCounts(counts) {
+      fields.forEach((field, index) => (field.value = counts[index]))
+      updateValues()
+    }
+    selectElements('#inputs').oninput = updateValues
+    selectElements('#inputs').onsubmit = e => e.preventDefault()
+    selectElements('#stress').onclick = () => setCounts([90, 65, 24, 10])
+    selectElements('#reset').onclick = () => setCounts([90, 40, 24, 10])
+    selectElements('#reset').click()
+  </script>
 </html>
