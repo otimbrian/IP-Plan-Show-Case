@@ -66,6 +66,7 @@
   </main>
 
   <!-- Script to handle the reactivity of the page. -->
+   <script src="ipPlanner.js"></script>
   <script>
     // Function used to select html elements and attributes.
     function selectElements(selector) {
@@ -154,7 +155,7 @@
             ' – .' +
             (element.end - 1) +
             '</td><td>' +
-            (element.size - 2 - element.hosts) +
+            (element.size - 2 - element.numberOfHosts) +
             '</td></tr>'
           )
         })
